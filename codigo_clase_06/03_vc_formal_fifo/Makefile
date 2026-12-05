@@ -1,20 +1,12 @@
 SHELL := /bin/bash
 .ONESHELL:
 
-PROJECT_ROOT := $(abspath $(CURDIR)/../..)
-RTL := $(PROJECT_ROOT)/rtl
-UVM := $(PROJECT_ROOT)/uvm
-VCF := $(PROJECT_ROOT)/vcf
+PROJECT_ROOT := $(abspath $(CURDIR))
 
 vcf_alu:
-	source $(PROJECT_ROOT)/tools/vc_formal/setup.sh
+	source $(PROJECT_ROOT)/setup.sh
 	mkdir -p work
-	vcf -verdi -f vc_formal_alu.tcl
-
-vcf_cpu:
-	source $(PROJECT_ROOT)/tools/vc_formal/setup.sh
-	mkdir -p work
-	vcf -verdi -f vc_formal_cpu.tcl
+	vcf -verdi -f vc_formal_fifo.tcl
 
 clean:
 	rm -rf work
